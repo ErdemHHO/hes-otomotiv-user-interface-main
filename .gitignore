@@ -33,7 +33,7 @@ yarn-error.log*
 # vercel
 .vercel
 
-# typescript
+# ts
 *.tsbuildinfo
 next-env.d.ts
 
