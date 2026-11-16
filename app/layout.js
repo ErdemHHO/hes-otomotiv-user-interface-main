@@ -2,6 +2,7 @@ import '@/styles/reset.css';
 import '@/styles/variables.css';
 import '@/styles/global.css';
 
+import { Cabin } from 'next/font/google';
 import Script from 'next/script';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
@@ -9,6 +10,11 @@ import Navbar from '@/components/navbar';
 import ScrollButton from '@/components/ScrollButton';
 
 import { SITE_URL, SITE_NAME, buildOrganizationJsonLd } from '@/lib/seo';
+
+const cabin = Cabin({
+	subsets: ['latin'],
+	display: 'swap',
+});
 
 export const metadata = {
 	metadataBase: new URL(SITE_URL),
@@ -80,7 +86,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="tr">
+		<html lang="tr" className={cabin.className}>
 			<head>
 				<Script
 					src="https://www.googletagmanager.com/gtag/js?id=AW-17910373522"
@@ -109,11 +115,12 @@ export default function RootLayout({ children }) {
 
 				<Footer />
 
-				<script
+				<Script
 					src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
 					integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
 					crossOrigin="anonymous"
-				></script>
+					strategy="lazyOnload"
+				/>
 			</body>
 		</html>
 	);
