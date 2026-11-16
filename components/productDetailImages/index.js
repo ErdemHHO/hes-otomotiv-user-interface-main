@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 
 const ProductDetailImages = ({ data }) => {
 	const [currentIndex, setCurrentIndex] = useState(0);
@@ -15,12 +16,13 @@ const ProductDetailImages = ({ data }) => {
 	return (
 		<div>
 			{/* Ana resim */}
-			<div style={{ position: 'relative', textAlign: 'center' }}>
-				<img
+			<div style={{ position: 'relative', textAlign: 'center', height: 450 }}>
+				<Image
 					src={images[currentIndex]}
 					alt={`${data.title} - ${currentIndex + 1}`}
-					style={{ width: '100%', maxHeight: '450px', objectFit: 'contain' }}
-					loading="lazy"
+					fill
+					sizes="(max-width: 768px) 100vw, 50vw"
+					style={{ objectFit: 'contain' }}
 				/>
 				{images.length > 1 && (
 					<>
@@ -49,15 +51,14 @@ const ProductDetailImages = ({ data }) => {
 			{images.length > 1 && (
 				<div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
 					{images.map((url, i) => (
-						<img
+						<Image
 							key={i}
 							src={url}
 							alt={`${data.title} - ${i + 1}`}
+							width={70}
+							height={70}
 							onClick={() => setCurrentIndex(i)}
-							loading="lazy"
 							style={{
-								width: 70,
-								height: 70,
 								objectFit: 'contain',
 								cursor: 'pointer',
 								border: i === currentIndex ? '2px solid #056DB4' : '2px solid transparent',
