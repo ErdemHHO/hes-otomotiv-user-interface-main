@@ -1,0 +1,55 @@
+@import './bootstrap.min.css';
+
+/* ================================================================
+   HES OTOMOTİV — Tasarım tokenları
+   Marka renkleri korunur (mavi #056DB4 ailesi + kırmızı #D90329),
+   koyu grafit yüzeyler premium/otomotiv hissi verir.
+   Tüm metin/zemin çiftleri WCAG AA (≥4.5:1) sağlar.
+   ================================================================ */
+:root {
+	/* Marka */
+	--hes-blue: #0a62b0;        /* beyaz üzerinde 6.0:1 */
+	--hes-blue-600: #084e8d;
+	--hes-blue-300: #6fb3e8;    /* koyu zeminde vurgu */
+	--hes-red: #d90329;         /* beyaz üzerinde 5.1:1 */
+	--hes-red-600: #b10222;
+	--hes-whatsapp: #0f7d42;    /* beyaz üzerinde 5.2:1 */
+	--hes-whatsapp-600: #0b6434;
+
+	/* Yüzeyler */
+	--hes-ink: #0b0f14;
+	--hes-ink-2: #131a23;
+	--hes-ink-3: #1c2531;
+	--hes-surface: #f4f6f9;
+	--hes-card: #ffffff;
+	--hes-border: #e1e6ed;
+	--hes-border-dark: rgba(255, 255, 255, 0.12);
+
+	/* Metin */
+	--hes-text: #10151c;
+	--hes-muted: #556170;       /* beyaz üzerinde 6.2:1 */
+	--hes-on-dark: #f3f6fa;
+	--hes-on-dark-muted: #a9b4c2; /* ink üzerinde 8.9:1 */
+
+	/* M şeridi (marka logosu değil, renk aksanı) */
+	--hes-stripe: linear-gradient(90deg, #6fb3e8 0 33.3%, #0a62b0 33.3% 66.6%, #d90329 66.6% 100%);
+
+	/* Tipografi */
+	--font-display: var(--font-barlow-condensed), 'Arial Narrow', system-ui, sans-serif;
+	--font-body: var(--font-barlow), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* Ölçüler */
+	--radius-sm: 8px;
+	--radius: 14px;
+	--radius-lg: 22px;
+	--shadow-sm: 0 1px 2px rgba(16, 21, 28, 0.06), 0 1px 3px rgba(16, 21, 28, 0.08);
+	--shadow: 0 6px 24px -8px rgba(16, 21, 28, 0.18);
+	--shadow-lg: 0 24px 48px -16px rgba(16, 21, 28, 0.28);
+	--container: 1280px;
+	--header-h: 72px;
+
+	/* Hareket */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--dur-fast: 160ms;
+	--dur: 260ms;
+}

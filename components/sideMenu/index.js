@@ -1,69 +1,44 @@
 import Link from 'next/link';
+import { FiChevronDown } from 'react-icons/fi';
+import styles from './styles.module.css';
 
-function SideMenu({ data, seri, araba, kategori }) {
-  
-  const categories = data.categories;
+/**
+ * Katalog kenar menüsü. Masaüstünde açık liste, mobilde katlanır (<details>, JS yok).
+ * items: [{ _id, name, slug }], hrefFor: (item) => string, activeSlug
+ */
+export default function SideMenu({ title, items = [], hrefFor, activeSlug }) {
+	if (!items.length) return null;
+	const list = (
+		<ul className={styles.list}>
+			{items.map((item) => {
+				const active = item.slug === activeSlug;
+				return (
+					<li key={item._id}>
+						<Link
+							href={hrefFor(item)}
+							className={`${styles.link} ${active ? styles.active : ''}`}
+							aria-current={active ? 'page' : undefined}
+						>
+							{item.name}
+						</Link>
+					</li>
+				);
+			})}
+		</ul>
+	);
 
-  return (
-    <div className='mt-5 text-center sideMenu'>
-      <ul className='sideMenu1' >
-        {categories.map((item) => {
-          let url = `/urunler/${item.slug}`;
-
-          if (seri && !araba && !kategori) {
-            url = `/urunler/${seri}/${item.slug}`;
-          }
-          else if ( seri && araba && !kategori) {
-            url = `/urunler/${seri}/${araba}/${item.slug}`;
-          }
-          else if ( seri && araba && kategori) {
-            url = `/urunler/${seri}/${araba}/${item.slug}`;
-          }
-          else{
-            url = `/urunler/${item.slug}`;
-          }
-
-          return (
-            <li key={item._id} className='list-group-item menuButton'>
-              <Link href={url}>{item.name}</Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="dropdown sideMenu2 d-lg-none ">
-        <Link className="btn btn-outline-dark" href="/urunler" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-          KATEGORİ SEÇİNİZ
-        </Link>
-        <ul className="dropdown-menu">
-        {categories.map((item) => {
-          let url = `/urunler/${item.slug}`;
-
-          if (seri && !araba && !kategori) {
-            url = `/urunler/${seri}/${item.slug}`;
-          }
-          else if ( seri && araba && !kategori) {
-            url = `/urunler/${seri}/${araba}/${item.slug}`;
-          }
-          else if ( seri && araba && kategori) {
-            url = `/urunler/${seri}/${araba}/${item.slug}`;
-          }
-          else{
-            url = `/urunler/${item.slug}`;
-          }
-
-          return (
-            <li key={item._id} className='dropdown-item'>
-              <Link href={url}>{item.name}</Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      </div> 
-
-    </div>
-  );
+	return (
+		<aside className={styles.aside} aria-label={title}>
+			<details className={styles.mobile}>
+				<summary>
+					{title} <FiChevronDown aria-hidden="true" />
+				</summary>
+				{list}
+			</details>
+			<div className={styles.desktop}>
+				<h2 className={styles.title}>{title}</h2>
+				{list}
+			</div>
+		</aside>
+	);
 }
-
-export default SideMenu;

@@ -1,8 +1,9 @@
+import PageHeader from '@/components/pageHeader';
 import React from 'react';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-	title: 'Teslimat ve İade Koşulları | HES OTOMOTİV',
+	title: 'Teslimat ve İade Koşulları – Aynı Gün Kargo',
 	description:
 		'HES OTOMOTİV teslimat ve iade koşulları. Aynı gün kargo, güvenli paketleme ve kolay iade süreci hakkında bilgi alın.',
 	keywords: [
@@ -15,40 +16,53 @@ export const metadata = buildMetadata({
 
 function page() {
 	return (
-		<main className="icerik container text-center">
-			<h1 className="baslik-h1"> Teslimat </h1>
+		<main>
+			<PageHeader
+				title="Teslimat & İade"
+				eyebrow="Aynı gün kargo"
+				lead="Siparişleriniz özenle paketlenir ve aynı gün kargoya verilir. İade ve değişim koşullarımızı aşağıda bulabilirsiniz."
+				crumbs={[{ name: 'Teslimat & İade', href: '/teslimat' }]}
+			/>
+			<section className="section">
+			<div className="shell">
+			<div className="card-panel prose">
+			<h2 style={{ marginTop: 0 }}>Teslimat</h2>
 			<p>
 				Hes Otomotiv olarak, müşterilerimize hızlı ve güvenilir bir teslimat
 				hizmeti sunmak bizim için önemlidir. Siparişlerinizi en kısa sürede size
 				ulaştırmak için özen gösteriyoruz ve yedek parçalarınızın güvenli bir
 				şekilde elinize geçmesini sağlıyoruz.
-				<br />
+			</p>
+			<p>
 				İşbirliği yaptığımız lojistik firmalarıyla, teslimat sürecini en iyi
 				şekilde yönetmek ve sizlere sorunsuz bir alışveriş deneyimi sunmak için
 				çalışıyoruz. Siparişlerinizin paketlenmesi, taşınması ve takibi
 				konusunda titizlikle ilgileniyoruz.
-				<br />
+			</p>
+			<p>
 				Genellikle, siparişlerinizin işleme alınmasından sonra aynı gün içinde
 				kargoya verilmesini sağlıyoruz. Teslimat süresi, bulunduğunuz bölgeye ve
 				lojistik firmasının hizmetine bağlı olarak değişiklik gösterebilir.
 				Siparişinizin kargo takip numarasını size iletiyoruz, böylece teslimat
 				sürecini takip edebilirsiniz.
-				<br />
+			</p>
+			<p>
 				Paketlerinizin güvenliği bizim için önemlidir. Siparişleriniz, özenle
 				paketlenerek taşıma sırasında hasar görmesini önlemek için uygun koruma
 				önlemleri alınmaktadır. Ancak, teslim aldığınız paketi kontrol etmeniz
 				ve herhangi bir hasar veya eksiklik durumunda bize derhal bildirmeniz
 				önemlidir. Müşteri memnuniyetini sağlamak adına, olası sorunları hızlı
 				bir şekilde çözmek için elimizden geleni yapacağız.
-				<br />
+			</p>
+			<p>
 				Teslimat politikamız, müşteri memnuniyetini sağlamak ve sizlere en iyi
 				alışveriş deneyimini sunmak üzerine odaklanmıştır. Sizlere değer veriyor
 				ve siparişlerinizi özenle işliyoruz. Her adımda şeffaflık ve iletişim
 				ilkesini benimseyerek, teslimat sürecinde herhangi bir sorun yaşanması
 				durumunda sizlere destek sağlamak için buradayız.
 			</p>
-			<h2 className="baslik-h1"> İade & Değişim </h2>
-			<ol className="text-start">
+			<h2>İade & Değişim</h2>
+			<ol>
 				<li>
 					Elektronik ürünler işlem gördükten sonra iadesi kabul edilmemektedir.
 				</li>
@@ -82,6 +96,9 @@ function page() {
 					sağlayacak ve süreci yönlendirecektir.
 				</li>
 			</ol>
+			</div>
+			</div>
+			</section>
 		</main>
 	);
 }

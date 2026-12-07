@@ -1,0 +1,62 @@
+.header {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(1200px 400px at 85% -20%, rgba(10, 98, 176, 0.35), transparent 60%),
+		radial-gradient(800px 300px at 10% 120%, rgba(217, 3, 41, 0.18), transparent 60%),
+		var(--hes-ink);
+	color: var(--hes-on-dark);
+}
+
+.inner {
+	padding-block: clamp(2rem, 5vw, 3.25rem);
+}
+
+.inner :global(.eyebrow) {
+	color: var(--hes-blue-300);
+	margin-top: 1rem;
+}
+
+.crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem;
+	font-size: 0.9rem;
+	color: var(--hes-on-dark-muted);
+}
+
+.crumbs li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.crumbs a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	color: var(--hes-on-dark-muted);
+}
+
+.crumbs a:hover {
+	color: #fff;
+}
+
+.crumbs [aria-current] {
+	color: #fff;
+}
+
+.title {
+	margin: 0.6rem 0 0;
+	font-size: clamp(2.1rem, 5vw, 3.6rem);
+	text-transform: uppercase;
+	max-width: 22ch;
+}
+
+.lead {
+	max-width: 62ch;
+	margin: 0.75rem 0 0;
+	color: var(--hes-on-dark-muted);
+	font-size: 1.05rem;
+}

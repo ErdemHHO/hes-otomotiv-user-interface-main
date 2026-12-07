@@ -2,45 +2,52 @@ import '@/styles/reset.css';
 import '@/styles/variables.css';
 import '@/styles/global.css';
 
-import { Cabin } from 'next/font/google';
+import { Barlow, Barlow_Condensed } from 'next/font/google';
 import Script from 'next/script';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
 import ScrollButton from '@/components/ScrollButton';
+import { MotionProvider } from '@/components/motion';
 
-import { SITE_URL, SITE_NAME, buildOrganizationJsonLd } from '@/lib/seo';
+import {
+	SITE_URL,
+	SITE_NAME,
+	DEFAULT_OG_IMAGE,
+	buildOrganizationJsonLd,
+	buildWebsiteJsonLd,
+} from '@/lib/seo';
 
-const cabin = Cabin({
-	subsets: ['latin'],
+const barlow = Barlow({
+	subsets: ['latin', 'latin-ext'],
+	weight: ['400', '500', '600'],
 	display: 'swap',
+	variable: '--font-barlow',
 });
+
+const barlowCondensed = Barlow_Condensed({
+	subsets: ['latin', 'latin-ext'],
+	weight: ['600', '700'],
+	display: 'swap',
+	variable: '--font-barlow-condensed',
+});
+
+const DEFAULT_TITLE = `${SITE_NAME} | BMW ve MINI Yedek Parça – Ümraniye, İstanbul`;
+const DEFAULT_DESCRIPTION =
+	"BMW ve MINI için orijinal ve OEM yedek parça. OEM numarasıyla arayın, stoktan aynı gün kargo. İstanbul Ümraniye'de 20 yılı aşkın tecrübe – HES OTOMOTİV.";
 
 export const metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: `${SITE_NAME} | BMW ve MINI Otomotiv Yedek Parçaları`,
+		default: DEFAULT_TITLE,
 		template: `%s | ${SITE_NAME}`,
 	},
-	description:
-		"BMW ve MINI otomobilleriniz için orijinal ve yüksek kaliteli yedek parçalar ve aksesuarlar. İstanbul Ümraniye'de 20 yılı aşkın tecrübesiyle hizmet veriyoruz.",
-	keywords: [
-		'BMW yedek parça',
-		'MINI yedek parça',
-		'Mini Cooper yedek parça',
-		'BMW F10 yedek parça',
-		'BMW F20 yedek parça',
-		'BMW F30 yedek parça',
-		'otomotiv yedek parça',
-		'orijinal BMW parçaları',
-		'yedek parça mağazası',
-		'İstanbul BMW yedek parça',
-		'Ümraniye otomotiv',
-		'HES Otomotiv',
-	],
+	description: DEFAULT_DESCRIPTION,
+	applicationName: SITE_NAME,
 	authors: [{ name: SITE_NAME }],
 	creator: SITE_NAME,
 	publisher: SITE_NAME,
+	formatDetection: { telephone: true, email: true, address: true },
 	robots: {
 		index: true,
 		follow: true,
@@ -49,6 +56,7 @@ export const metadata = {
 			follow: true,
 			'max-image-preview': 'large',
 			'max-snippet': -1,
+			'max-video-preview': -1,
 		},
 	},
 	openGraph: {
@@ -56,24 +64,15 @@ export const metadata = {
 		locale: 'tr_TR',
 		url: SITE_URL,
 		siteName: SITE_NAME,
-		title: `${SITE_NAME} | BMW ve MINI Otomotiv Yedek Parçaları`,
-		description:
-			'BMW ve MINI otomobilleriniz için orijinal ve yüksek kaliteli yedek parçalar ve aksesuarlar.',
-		images: [
-			{
-				url: '/images/logos/hes-otomotiv-logo-1-2.png',
-				width: 1200,
-				height: 630,
-				alt: SITE_NAME,
-			},
-		],
+		title: DEFAULT_TITLE,
+		description: DEFAULT_DESCRIPTION,
+		images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: `${SITE_NAME} | BMW ve MINI Otomotiv Yedek Parçaları`,
-		description:
-			'BMW ve MINI otomobilleriniz için orijinal ve yüksek kaliteli yedek parçalar.',
-		images: ['/images/logos/hes-otomotiv-logo-1-2.png'],
+		title: DEFAULT_TITLE,
+		description: DEFAULT_DESCRIPTION,
+		images: [DEFAULT_OG_IMAGE],
 	},
 	alternates: {
 		canonical: SITE_URL,
@@ -81,12 +80,14 @@ export const metadata = {
 	icons: {
 		icon: '/images/logos/hes-otomotiv-logo-1-2.png',
 		shortcut: '/images/logos/hes-otomotiv-logo-1-2.png',
+		apple: '/images/logos/hes-otomotiv-logo-1-2.png',
 	},
+	themeColor: '#0b0f14',
 };
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang="tr" className={cabin.className}>
+		<html lang="tr" className={`${barlow.variable} ${barlowCondensed.variable}`}>
 			<head>
 				<Script
 					src="https://www.googletagmanager.com/gtag/js?id=AW-17910373522"
@@ -100,27 +101,28 @@ export default function RootLayout({ children }) {
 						gtag('config', 'AW-17910373522');
 					`}
 				</Script>
+				{/* JS kapalıysa animasyon başlangıç durumları içeriği gizlemesin */}
+				<noscript>
+					<style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+				</noscript>
 			</head>
 			<body>
 				<script
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(buildOrganizationJsonLd()),
+						__html: JSON.stringify([buildOrganizationJsonLd(), buildWebsiteJsonLd()]),
 					}}
 				/>
-				<Header />
-				<Navbar />
-				<ScrollButton />
-				{children}
-
-				<Footer />
-
-				<Script
-					src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-					integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-					crossOrigin="anonymous"
-					strategy="lazyOnload"
-				/>
+				<a href="#icerik" className="skip-link">
+					İçeriğe geç
+				</a>
+				<MotionProvider>
+					<Header />
+					<Navbar />
+					<div id="icerik">{children}</div>
+					<Footer />
+					<ScrollButton />
+				</MotionProvider>
 			</body>
 		</html>
 	);

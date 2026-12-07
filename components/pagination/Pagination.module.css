@@ -1,95 +1,66 @@
-.paginationWrapper {
+.wrapper {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 12px;
-	margin: 32px 0 16px;
+	gap: 0.75rem;
+	margin-top: 2.5rem;
 }
 
-.resultInfo {
-	font-size: 14px;
-	color: #6c757d;
-	letter-spacing: 0.01em;
+.info {
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--hes-muted);
 }
 
-.resultInfo strong {
-	color: #056DB4;
-	font-weight: 600;
+.info strong {
+	color: var(--hes-text);
 }
 
-.pagination {
+.list {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
-	margin: 0;
-	padding: 0;
+	justify-content: center;
+	gap: 0.4rem;
 }
 
-.pageLink {
-	border: 1.5px solid #dee2e6 !important;
-	border-radius: 8px !important;
-	color: #333 !important;
-	font-weight: 500;
-	font-size: 14px;
-	padding: 8px 14px;
-	transition: all 0.18s ease;
-	background: #fff !important;
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	cursor: pointer;
-	user-select: none;
+.item {
+	display: inline-grid;
+	place-items: center;
+	min-width: 44px;
+	height: 44px;
+	padding: 0 0.75rem;
+	border-radius: 12px;
+	border: 1px solid var(--hes-border);
+	background: #fff;
+	color: var(--hes-text);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
-.pageLink:hover:not(:disabled) {
-	background: #056DB4 !important;
-	border-color: #056DB4 !important;
-	color: #fff !important;
-	transform: translateY(-1px);
-	box-shadow: 0 4px 12px rgba(5, 109, 180, 0.2);
+a.item:hover {
+	border-color: var(--hes-blue);
+	color: var(--hes-blue);
 }
 
-.activePage {
-	background: #056DB4 !important;
-	border-color: #056DB4 !important;
-	color: #fff !important;
-	box-shadow: 0 4px 12px rgba(5, 109, 180, 0.25);
-	cursor: default;
+.active,
+a.active:hover {
+	background: var(--hes-blue);
+	border-color: var(--hes-blue);
+	color: #fff;
+}
+
+.disabled {
+	opacity: 0.4;
 }
 
 .dots {
-	background: transparent !important;
-	border-color: transparent !important;
-	cursor: default;
-	color: #adb5bd !important;
-	font-size: 16px;
-	letter-spacing: 2px;
+	border-color: transparent;
+	background: transparent;
 }
 
-.btnText {
-	font-size: 13px;
-}
-
-.mobilePageInfo {
-	display: block;
-}
-
-.page-item.disabled .pageLink {
-	opacity: 0.45;
-	cursor: not-allowed;
-}
-
-@media (max-width: 576px) {
-	.pageLink {
-		padding: 8px 12px;
-		font-size: 13px;
-	}
-
-	.btnText {
+@media (max-width: 575px) {
+	.hideSm {
 		display: none;
-	}
-
-	.resultInfo {
-		font-size: 13px;
 	}
 }

@@ -1,43 +1,128 @@
-.footerContainer {
-  text-align: center;
-  background-color: #111111;
+.footer {
+	position: relative;
+	background: var(--hes-ink);
+	color: var(--hes-on-dark-muted);
+	font-size: 0.97rem;
 }
 
-.logoFooter {
-  width: 200px;
+.stripe {
+	height: 4px;
+	background: var(--hes-stripe);
 }
 
-.textPrimary {
-  color: #ffffff;
+.grid {
+	display: grid;
+	gap: 2.5rem;
+	padding-block: clamp(3rem, 6vw, 4.5rem);
+	grid-template-columns: 1fr;
 }
 
-.whatsapp {
-  color: green;
+@media (min-width: 640px) {
+	.grid {
+		grid-template-columns: 1fr 1fr;
+	}
 }
 
-.instagram {
-  color: #f601c1;
+@media (min-width: 1024px) {
+	.grid {
+		grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+	}
 }
 
-.sahibinden {
-  color: #ffd700;
-}
-.facebook {
-  color: #4ab7ff;
-}
-
-.icon {
-  font-size: 2rem;
-  transition: transform 0.2s ease-in-out;
+.logo {
+	width: 96px;
+	height: auto;
+	padding: 10px;
+	border-radius: var(--radius);
+	background: #fff;
 }
 
-.icon:hover {
-  transform: scale(1.2);
+.lead {
+	margin: 1rem 0 1.25rem;
+	max-width: 42ch;
 }
 
-.designedBy {
-  color: #fff;
+.heading {
+	margin: 0 0 1rem;
+	font-size: 1.2rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #fff;
 }
-.designedBy:hover {
-  color: #ffd700;
+
+.list li + li {
+	margin-top: 0.15rem;
+}
+
+.list a,
+.contact a {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 0.6rem;
+	min-height: 36px;
+	padding-block: 0.3rem;
+	color: var(--hes-on-dark-muted);
+}
+
+.list a:hover,
+.contact a:hover {
+	color: #fff;
+}
+
+.contact {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	font-style: normal;
+}
+
+.contact svg {
+	flex: none;
+	margin-top: 0.3rem;
+	color: var(--hes-blue-300);
+}
+
+.social {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.social a {
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	border: 1px solid var(--hes-border-dark);
+	color: #fff;
+	font-size: 1.1rem;
+	transition: background-color var(--dur) ease, border-color var(--dur) ease, transform var(--dur) var(--ease-out);
+}
+
+.social a:hover {
+	background: var(--hes-blue);
+	border-color: var(--hes-blue);
+	color: #fff;
+	transform: translateY(-2px);
+}
+
+.bottom {
+	border-top: 1px solid var(--hes-border-dark);
+	font-size: 0.875rem;
+}
+
+.bottomInner {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem 2rem;
+	padding-block: 1.25rem;
+}
+
+.bottomInner p {
+	margin: 0;
+}
+
+.bottomInner a {
+	color: #fff;
 }

@@ -1,1 +1,162 @@
+.panel {
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border-radius: var(--radius-lg);
+	background: #fff;
+	border: 1px solid var(--hes-border);
+}
 
+@media (min-width: 992px) {
+	.panel {
+		position: sticky;
+		top: calc(var(--header-h) + 1.5rem);
+	}
+}
+
+.badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.badges span {
+	padding: 0.2rem 0.65rem;
+	border-radius: 999px;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.badgeNew {
+	background: rgba(10, 98, 176, 0.1);
+	color: var(--hes-blue-600);
+}
+.badgeUsed {
+	background: #fff4e0;
+	color: #7a4a00;
+}
+.badgeStock {
+	background: #e6f6ed;
+	color: #0b6a36;
+}
+.badgeOut {
+	background: #fde8eb;
+	color: var(--hes-red-600);
+}
+.badgeBrand {
+	background: var(--hes-surface);
+	color: var(--hes-text);
+}
+
+.title {
+	margin: 0.9rem 0 0;
+	font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+	text-transform: uppercase;
+	line-height: 1.05;
+}
+
+.priceRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.5rem 1rem;
+	margin-top: 1.25rem;
+	padding-bottom: 1.25rem;
+	border-bottom: 1px solid var(--hes-border);
+}
+
+.price {
+	display: flex;
+	align-items: baseline;
+	gap: 0.75rem;
+	margin: 0;
+}
+
+.price strong {
+	font-family: var(--font-display);
+	font-size: clamp(2.2rem, 4vw, 2.8rem);
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.price del {
+	color: var(--hes-muted);
+	font-size: 1.1rem;
+}
+
+.unit {
+	color: var(--hes-muted);
+	font-size: 0.9rem;
+}
+
+.specs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem 1.25rem;
+	margin: 1.25rem 0;
+}
+
+.specs dt {
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--hes-muted);
+}
+
+.specs dd {
+	margin: 0.1rem 0 0;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	word-break: break-word;
+}
+
+.ctas {
+	display: grid;
+	gap: 0.6rem;
+}
+
+@media (min-width: 560px) {
+	.ctas {
+		grid-template-columns: 1.6fr 1fr;
+	}
+}
+
+.perks {
+	display: grid;
+	gap: 0.85rem;
+	margin-top: 1.5rem;
+	padding: 1.1rem;
+	border-radius: var(--radius);
+	background: var(--hes-surface);
+	font-size: 0.95rem;
+	color: #2a333f;
+}
+
+.perks li {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.perks svg {
+	flex: none;
+	margin-top: 0.25rem;
+	color: var(--hes-blue);
+}
+
+.desc {
+	margin-top: 1.5rem;
+}
+
+.desc h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.35rem;
+	text-transform: uppercase;
+}
+
+.desc p {
+	margin: 0;
+	color: #2a333f;
+}

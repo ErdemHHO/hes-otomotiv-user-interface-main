@@ -1,120 +1,53 @@
-import NavigationBar from '@/components/navigationBar';
-import ProductCard from '@/components/productCard';
-import SideMenu from '@/components/sideMenu';
-import Pagination from '@/components/pagination';
+import CatalogPage from '@/components/catalogPage';
+import { api, readPaging, pagedPath } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 
-export async function generateMetadata({ params: { araba, seri }, searchParams }) {
-	const [carData, seriData] = await Promise.all([
-		getCarData(araba),
-		getSeriData(seri),
-	]);
+function brandPrefix(seriName = '') {
+	return /mini/i.test(seriName) ? 'MINI' : 'BMW';
+}
 
+export async function generateMetadata({ params: { araba, seri }, searchParams }) {
+	const { page } = readPaging(searchParams);
+	const [carData, seriData] = await Promise.all([api.car(araba).catch(() => null), api.seri(seri).catch(() => null)]);
 	const carName = carData?.car?.name ?? araba;
-	const seriName = seriData?.series?.name ?? seri;
+	const seriName = seriData?.seri?.name ?? seri;
+	const brand = brandPrefix(seriName);
 
 	return buildMetadata({
-		title: `${seriName} ${carName} Yedek Parça | BMW MINI Orijinal Parçalar`,
-		description: `${seriName} ${carName} için orijinal ve yüksek kaliteli yedek parçalar. Tüm kategorilerde stok parçalar HES OTOMOTİV'de.`,
-		keywords: [
-			`${carName} yedek parça`,
-			`${seriName} ${carName} yedek parça`,
-			`BMW ${carName} parça`,
-			'BMW yedek parça',
-			'HES Otomotiv',
-		],
-		path: (parseInt(searchParams?.page) || 1) > 1 ? `/urunler/${seri}/${araba}?page=${parseInt(searchParams.page)}` : `/urunler/${seri}/${araba}`,
+		title: `${brand} ${carName} Yedek Parça – ${seriName}${page > 1 ? ` – Sayfa ${page}` : ''}`,
+		description: `${brand} ${seriName} ${carName} için orijinal ve OEM yedek parçalar. Motor, süspansiyon, aydınlatma ve daha fazlası; kategoriye göre filtreleyin. Aynı gün kargo.`,
+		keywords: [`${carName} yedek parça`, `${brand} ${carName} parça`, `${seriName} ${carName} yedek parça`, 'BMW yedek parça', 'HES Otomotiv'],
+		path: pagedPath(`/urunler/${seri}/${araba}`, page),
+		image: carData?.car?.image_urls?.[0],
 	});
 }
 
-async function getData(araba, page, limit) {
-	const res = await fetch(
-		`https://server.hes-otomotiv.com/api/user/products/car/${araba}?page=${page}&limit=${limit}`,
-		{ cache: 'no-store' }
-	);
-
-	return res.json();
-}
-
-async function getCategoryData() {
-	const res = await fetch(
-		'https://server.hes-otomotiv.com/api/user/categories',
-		{ next: { revalidate: 86400 } }
-	);
-
-	if (!res.ok) {
-		throw new Error('Failed to fetch data');
-	}
-	return res.json();
-}
-
-async function getCarData(araba) {
-	const res = await fetch(
-		`https://server.hes-otomotiv.com/api/user/cars/${araba}`,
-		{ next: { revalidate: 86400 } }
-	);
-
-	if (!res.ok) {
-		throw new Error('Failed to fetch data');
-	}
-	return res.json();
-}
-
-async function getSeriData(seri) {
-	const res = await fetch(
-		`https://server.hes-otomotiv.com/api/user/series/${seri}`,
-		{ next: { revalidate: 86400 } }
-	);
-
-	if (!res.ok) {
-		throw new Error('Failed to fetch data');
-	}
-	return res.json();
-}
-
-async function page({ params: { araba, seri }, searchParams }) {
-	const currentPage = Math.max(1, parseInt(searchParams?.page) || 1);
-	const limit = Math.min(100, Math.max(1, parseInt(searchParams?.limit) || 48));
-
+export default async function Page({ params: { araba, seri }, searchParams }) {
+	const { page, limit } = readPaging(searchParams);
 	const [data, categoryData, carData, seriData] = await Promise.all([
-		getData(araba, currentPage, limit),
-		getCategoryData(),
-		getCarData(araba),
-		getSeriData(seri),
+		api.productsOfCar(araba, page, limit),
+		api.categories(),
+		api.car(araba),
+		api.seri(seri),
 	]);
-
-	const totalPages = data?.pagination?.totalPages ?? 1;
-	const total = data?.pagination?.total ?? data?.products?.length ?? 0;
+	const carName = carData?.car?.name ?? araba;
+	const seriName = seriData?.seri?.name ?? seri;
+	const brand = brandPrefix(seriName);
 
 	return (
-		<div className="icerik">
-			<div>
-				<div className="mt-5">
-					<div className="container-fluid">
-						<div className="row">
-							<NavigationBar seri={seriData} araba={carData} />
-							<div className="col-xl-3 text-center d-flex justify-content-center">
-								<SideMenu data={categoryData} seri={seri} araba={araba} />
-							</div>
-							<div className="col-xl-9">
-								<div className="product_card_container">
-									{data?.products?.map((product) => (
-										<ProductCard key={product._id} data={product} />
-									))}
-								</div>
-								<Pagination
-									currentPage={currentPage}
-									totalPages={totalPages}
-									total={total}
-									limit={limit}
-								/>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+		<CatalogPage
+			title={`${brand} ${carName} Yedek Parça`}
+			lead={`${seriName} ${carName} için stoktaki tüm parçalar. Kategori seçerek aradığınız parçaya hızla ulaşın.`}
+			crumbs={[
+				{ name: 'Ürünler', href: '/urunler' },
+				{ name: seriName, href: `/urunler/${seri}` },
+				{ name: carName, href: `/urunler/${seri}/${araba}` },
+			]}
+			menu={{ title: 'Kategoriler', items: categoryData?.categories, hrefFor: (c) => `/urunler/${seri}/${araba}/${c.slug}` }}
+			data={data}
+			basePath={`/urunler/${seri}/${araba}`}
+			page={page}
+			limit={limit}
+		/>
 	);
 }
-
-export default page;

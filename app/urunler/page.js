@@ -1,87 +1,32 @@
-import NavigationBar from '@/components/navigationBar';
-import ProductCard from '@/components/productCard';
-import SideMenu from '@/components/sideMenu';
-import Pagination from '@/components/pagination';
+import CatalogPage from '@/components/catalogPage';
+import { api, readPaging, pagedPath } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ searchParams }) {
-	const page = parseInt(searchParams?.page) || 1;
+	const { page } = readPaging(searchParams);
 	return buildMetadata({
-		title: 'Tüm Ürünler | BMW ve MINI Yedek Parça',
+		title: `Tüm BMW ve MINI Yedek Parçaları${page > 1 ? ` – Sayfa ${page}` : ''}`,
 		description:
-			'BMW ve MINI modellerine özel tüm yedek parçalarımızı inceleyin. Bosch, Mahle, Valeo, LUK, Febi ve daha fazlası. HES OTOMOTİV güvencesiyle.',
-		keywords: [
-			'BMW yedek parça',
-			'MINI yedek parça',
-			'tüm BMW parçaları',
-			'otomotiv yedek parça',
-			'HES Otomotiv ürünler',
-		],
-		path: page > 1 ? `/urunler?page=${page}` : '/urunler',
+			'BMW ve MINI için 2.000+ yedek parça: orijinal BMW Group, Bosch, Mahle, Valeo, LuK, Febi ve daha fazlası. OEM numarasıyla arayın, stoktan aynı gün kargo.',
+		keywords: ['BMW yedek parça', 'MINI yedek parça', 'BMW parça fiyatları', 'BMW OEM parça', 'HES Otomotiv ürünler'],
+		path: pagedPath('/urunler', page),
 	});
 }
 
-async function getData(page, limit) {
-	const res = await fetch(
-		`https://server.hes-otomotiv.com/api/user/products?page=${page}&limit=${limit}`,
-		{ cache: 'no-store' }
-	);
-	if (!res.ok) {
-		throw new Error('Failed to fetch data');
-	}
-	return res.json();
-}
-
-async function getSeriData() {
-	const res = await fetch('https://server.hes-otomotiv.com/api/user/series', {
-		next: { revalidate: 86400 },
-	});
-
-	if (!res.ok) {
-		throw new Error('Failed to fetch data');
-	}
-	return res.json();
-}
-
-async function page({ searchParams }) {
-	const currentPage = Math.max(1, parseInt(searchParams?.page) || 1);
-	const limit = Math.min(100, Math.max(1, parseInt(searchParams?.limit) || 48));
-
-	const [data, seriData] = await Promise.all([
-		getData(currentPage, limit),
-		getSeriData(),
-	]);
-
-	const totalPages = data?.pagination?.totalPages ?? 1;
-	const total = data?.pagination?.total ?? data?.products?.length ?? 0;
+export default async function Page({ searchParams }) {
+	const { page, limit } = readPaging(searchParams);
+	const [data, seriData] = await Promise.all([api.products(page, limit), api.series()]);
 
 	return (
-		<div className="icerik">
-			<div className="mt-5">
-				<div className="container-fluid">
-					<div className="row">
-						<NavigationBar />
-						<div className="col-md-3 text-center d-flex justify-content-center">
-							<SideMenu data={seriData} />
-						</div>
-						<div className="col-md-9">
-							<div className="product_card_container">
-								{data?.products?.map((product) => (
-									<ProductCard key={product._id} data={product} />
-								))}
-							</div>
-							<Pagination
-								currentPage={currentPage}
-								totalPages={totalPages}
-								total={total}
-								limit={limit}
-							/>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+		<CatalogPage
+			title="Tüm Ürünler"
+			lead="BMW ve MINI modelleri için orijinal, OEM ve ikinci el yedek parçalar. Serinizi seçerek listeyi daraltın."
+			crumbs={[{ name: 'Ürünler', href: '/urunler' }]}
+			menu={{ title: 'Seriler', items: seriData?.categories, hrefFor: (s) => `/urunler/${s.slug}` }}
+			data={data}
+			basePath="/urunler"
+			page={page}
+			limit={limit}
+		/>
 	);
 }
-
-export default page;

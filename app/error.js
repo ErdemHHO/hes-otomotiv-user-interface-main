@@ -1,19 +1,21 @@
-'use client'
+'use client';
 
-import React from 'react'
-import Image from 'next/image'
+import Link from 'next/link';
 
-function error() {
-  return (
-    <div className='error'>
-        <div className='d-flex justify-content-center text-center m-3' >
-            <Image src="/images/logos/HES-OTOMOTIV-LOGO.png" alt="Logo" width={170} height={120} />
-        </div>
-        <div className='d-flex justify-content-center text-center' >
-            <h2 className='fw-1' >BİR HATA OLUŞTU</h2>
-        </div>
-    </div>
-  )
+export default function Error({ reset }) {
+	return (
+		<main className="status-page">
+			<p className="eyebrow">Bir sorun oluştu</p>
+			<h2>Sayfa yüklenemedi</h2>
+			<p style={{ color: 'var(--hes-muted)', margin: 0 }}>Lütfen tekrar deneyin ya da bizi arayın.</p>
+			<div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+				<button type="button" className="btn-hes" onClick={() => reset()}>
+					Tekrar Dene
+				</button>
+				<Link href="/" className="btn-hes btn-hes--outline">
+					Anasayfa
+				</Link>
+			</div>
+		</main>
+	);
 }
-
-export default error

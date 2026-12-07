@@ -1,21 +1,22 @@
-import React from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
+import Link from 'next/link';
+import SearchForm from '@/components/searchForm';
 
-function NotFound() {
-  return (
-    <div className='error'>
-        <div className='d-flex justify-content-center text-center m-3' >
-            <Image src="/images/logos/HES-OTOMOTIV-LOGO.png" alt="Logo" width={170} height={120} />
-        </div>
-        <div className='d-flex justify-content-center text-center' >
-            <h2 className='fw-1'>SAYFA BULUNAMADI</h2>
-        </div>
-        <div className='d-flex justify-content-center text-center mt-3'>
-            <Link href="/" className='btn btn-primary'>Anasayfaya Dön</Link>
-        </div>
-    </div>
-  )
+export const metadata = { title: 'Sayfa Bulunamadı', robots: { index: false } };
+
+export default function NotFound() {
+	return (
+		<main className="status-page">
+			<p className="eyebrow">Hata 404</p>
+			<h1>Sayfa bulunamadı</h1>
+			<p style={{ color: 'var(--hes-muted)', maxWidth: '48ch', margin: 0 }}>
+				Aradığınız sayfa kaldırılmış ya da taşınmış olabilir. Parçanızı OEM numarasıyla arayabilirsiniz.
+			</p>
+			<div style={{ width: 'min(100%, 460px)' }}>
+				<SearchForm variant="nav" />
+			</div>
+			<Link href="/" className="btn-hes">
+				Anasayfaya Dön
+			</Link>
+		</main>
+	);
 }
-
-export default NotFound

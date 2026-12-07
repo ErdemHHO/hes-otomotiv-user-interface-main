@@ -1,0 +1,51 @@
+.page {
+	padding-block: 1.5rem 4rem;
+}
+
+.crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem;
+	margin-bottom: 1.25rem;
+	font-size: 0.9rem;
+	color: var(--hes-muted);
+}
+
+.crumbs li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.crumbs a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	color: var(--hes-muted);
+}
+
+.crumbs a:hover {
+	color: var(--hes-blue);
+}
+
+.current {
+	color: var(--hes-text);
+	max-width: 40ch;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.grid {
+	display: grid;
+	gap: clamp(1.25rem, 3vw, 2.5rem);
+	grid-template-columns: 1fr;
+	align-items: start;
+}
+
+@media (min-width: 992px) {
+	.grid {
+		grid-template-columns: 1.05fr 1fr;
+	}
+}

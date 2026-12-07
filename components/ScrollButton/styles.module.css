@@ -1,0 +1,47 @@
+.dock {
+	position: fixed;
+	right: max(1rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	z-index: 900;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.top,
+.wa {
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	box-shadow: var(--shadow-lg);
+	cursor: pointer;
+}
+
+.top {
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--hes-border);
+	background: #fff;
+	color: var(--hes-text);
+	font-size: 1.15rem;
+}
+
+.top:hover {
+	color: var(--hes-blue);
+}
+
+.wa {
+	width: 56px;
+	height: 56px;
+	background: var(--hes-whatsapp);
+	color: #fff;
+	font-size: 1.75rem;
+	transition: transform var(--dur) var(--ease-out), background-color var(--dur) ease;
+}
+
+.wa:hover {
+	color: #fff;
+	background: var(--hes-whatsapp-600);
+	transform: scale(1.06);
+}

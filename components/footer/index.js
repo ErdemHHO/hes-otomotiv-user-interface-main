@@ -1,91 +1,113 @@
-
-import { FaWhatsapp, FaFacebookF, FaInstagram } from 'react-icons/fa';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaPhoneAlt, FaMapMarkerAlt, FaEnvelope } from 'react-icons/fa';
 import WhatsAppLink from '@/components/WhatsAppLink';
-import { SiSahibinden } from 'react-icons/si';
+import { CONTACT, NAV_LINKS, whatsappHref } from '@/lib/site';
+import styles from './styles.module.css';
 
-import styles from "./styles.module.css";
-import Link from 'next/link'
+const POPULAR = [
+	{ href: '/urunler/1-serisi', label: 'BMW 1 Serisi Parçaları' },
+	{ href: '/urunler/3-serisi', label: 'BMW 3 Serisi Parçaları' },
+	{ href: '/urunler/5-serisi', label: 'BMW 5 Serisi Parçaları' },
+	{ href: '/urunler/x-serisi', label: 'BMW X Serisi Parçaları' },
+	{ href: '/urunler/mini-cooper', label: 'MINI Cooper Parçaları' },
+];
 
 function Footer() {
-  return (
-  <div className={styles.footerContainer}>
-    <div className={`${styles.bgFooter}  ${styles.bgFooter} text-center p-5 text-white footer mt-5`}>
-      <div className="container-fluid">
-        <div className="row">
-          <div className="col-md-6">
-            <div className="row">
-              <div className="col-md-4">
-                <img src="/images/logos/HES-OTOMOTIV-LOGO1-1.svg" alt="HES-OTOMOTIV-LOGO" className={styles.logoFooter} width={150} height={150} />
-              </div>
-              <div className="col-md-8">
-                <h3 className={`${styles.baslik1} h4`}><strong>HES OTOMOTİV</strong></h3>
-                <h4 className={`${styles.baslik2} h5`}><strong>BMW MINI COOPER YEDEK PARÇALARI</strong> </h4>
-                <div className={styles.textPrimary}>
-                  <WhatsAppLink href="https://api.whatsapp.com/send/?phone=%2B905322409058&text=Merhaba%21++%C3%9Cr%C3%BCnleriniz+hakk%C4%B1nda+bilgi+almak+istiyorum.&type=phone_number&app_absent=0" target="_blank" aria-label="WhatsApp ile iletişim">
-                    <FaWhatsapp size={32} className={`${styles.icon} ${styles.whatsapp}`} /> {'   '}
-                  </WhatsAppLink>
-                  <Link href="https://www.facebook.com/hesotomotiv34/" target="_blank" aria-label="Facebook sayfamız">
-                    <FaFacebookF size={32} className={`${styles.icon} ${styles.facebook}`} /> {'   '}
-                  </Link>
-                  <Link href="https://www.instagram.com/hesotomotiv34/" target="_blank" aria-label="Instagram sayfamız">
-                    <FaInstagram size={32} className={`${styles.icon} ${styles.instagram}`} /> {'   '}
-                  </Link>
-                  <WhatsAppLink href="https://api.whatsapp.com/send/?phone=%2B905322409058&text=Merhaba%21++%C3%9Cr%C3%BCnleriniz+hakk%C4%B1nda+bilgi+almak+istiyorum.&type=phone_number&app_absent=0" target="_blank" aria-label="Sahibinden iletişim">
-                    <SiSahibinden size={32} className={`${styles.icon} ${styles.sahibinden}`} />
-                  </WhatsAppLink> 
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-3">
-            <h3 className='border-bottom border-white h4'>Kurumsal</h3>
-            <ul>
-              <li>
-                <Link href="/hakkimizda" className='link'>
-                  Hakkımızda
-                </Link>
-              </li>
-              <li>
-                <Link href="/iletisim" className='link'>
-                İletişim
-                </Link>
-              </li>
-              <li>
-                <Link href="/hakkimizda" className='link'>
-                  Vizyon
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="col-md-3">
-            <h3 className='border-bottom border-white h4'>TESLİMAT & İADE</h3>
-            <ul>
-              <li>
-                <Link href="/teslimat" className='link'>
-                  Teslimat Bilgileri
-                </Link>
-              </li>
-              <li>
-                <Link href="/teslimat" className='link' >
-                  İade & Değişim
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <hr />
-      Designed By | 
-      
-        <span >
-          <Link href={`https://github.com/ErdemHHO`} className={`${styles.designedBy} m-1`} target="_blank" >
-            Erdem Hacıhasanoğlu
-          </Link>
-        </span>
-    </div>
-  </div>
+	const year = new Date().getFullYear();
+	return (
+		<footer className={styles.footer}>
+			<div className={styles.stripe} aria-hidden="true" />
+			<div className={`shell ${styles.grid}`}>
+				<div className={styles.about}>
+					<Link href="/" className={styles.brand} aria-label="HES OTOMOTİV anasayfa">
+						<Image
+							src="/images/logos/HES-OTOMOTIV-LOGO1-1.svg"
+							alt="HES OTOMOTİV logo"
+							width={120}
+							height={120}
+							className={styles.logo}
+						/>
+					</Link>
+					<p className={styles.lead}>
+						2001&apos;den beri İstanbul Ümraniye&apos;de BMW ve MINI için orijinal, OEM ve
+						ikinci el yedek parça. Parçanızı OEM numarasıyla bulun, aynı gün kargoya verelim.
+					</p>
+					<div className={styles.social}>
+						<WhatsAppLink href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın">
+							<FaWhatsapp aria-hidden="true" />
+						</WhatsAppLink>
+						<a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram sayfamız">
+							<FaInstagram aria-hidden="true" />
+						</a>
+						<a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook sayfamız">
+							<FaFacebookF aria-hidden="true" />
+						</a>
+					</div>
+				</div>
 
-  )
+				<nav aria-label="Kurumsal">
+					<h2 className={styles.heading}>Kurumsal</h2>
+					<ul className={styles.list}>
+						{NAV_LINKS.map((l) => (
+							<li key={l.href}>
+								<Link href={l.href}>{l.label}</Link>
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<nav aria-label="Popüler kategoriler">
+					<h2 className={styles.heading}>Popüler Seriler</h2>
+					<ul className={styles.list}>
+						{POPULAR.map((l) => (
+							<li key={l.href}>
+								<Link href={l.href}>{l.label}</Link>
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<div>
+					<h2 className={styles.heading}>İletişim</h2>
+					<address className={styles.contact}>
+						<a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
+							<FaMapMarkerAlt aria-hidden="true" />
+							<span>
+								{CONTACT.streetAddress}
+								<br />
+								{CONTACT.locality} / {CONTACT.region}
+							</span>
+						</a>
+						<a href={CONTACT.phoneMobileHref}>
+							<FaPhoneAlt aria-hidden="true" />
+							<span>
+								{CONTACT.phoneMobile}
+								<br />
+								{CONTACT.phoneLandline}
+							</span>
+						</a>
+						<a href={CONTACT.emailHref}>
+							<FaEnvelope aria-hidden="true" />
+							<span>{CONTACT.email}</span>
+						</a>
+					</address>
+				</div>
+			</div>
+
+			<div className={styles.bottom}>
+				<div className={`shell ${styles.bottomInner}`}>
+					<p>© {year} HES OTOMOTİV · BMW ve MINI Yedek Parça · Ümraniye / İstanbul</p>
+					<p>
+						Tasarım:{' '}
+						<a href="https://github.com/ErdemHHO" target="_blank" rel="noopener noreferrer">
+							Erdem Hacıhasanoğlu
+						</a>
+					</p>
+				</div>
+			</div>
+		</footer>
+	);
 }
 
 export default Footer;

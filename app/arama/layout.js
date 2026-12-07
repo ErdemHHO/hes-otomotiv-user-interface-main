@@ -1,9 +1,9 @@
 export const metadata = {
-	title: 'Ürün Ara | HES OTOMOTİV',
+	title: 'Ürün Ara',
 	description: 'BMW ve MINI yedek parçalarında arama yapın.',
 	robots: {
 		index: false,
-		follow: false,
+		follow: true,
 	},
 };
 

@@ -6,7 +6,8 @@ export default function robots() {
 			{
 				userAgent: '*',
 				allow: '/',
-				disallow: ['/api/', '/_next/'],
+				// /_next/ engellenmemeli: Googlebot CSS/JS ve /_next/image görsellerini okuyabilmeli.
+				disallow: ['/api/'],
 			},
 		],
 		sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/sitemap-images.xml`],

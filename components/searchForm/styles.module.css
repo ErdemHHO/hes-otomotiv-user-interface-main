@@ -1,0 +1,95 @@
+.form {
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	background: #fff;
+	border: 1.5px solid var(--hes-border);
+	border-radius: 999px;
+	transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
+}
+
+.form:focus-within {
+	border-color: var(--hes-blue);
+	box-shadow: 0 0 0 4px rgba(10, 98, 176, 0.15);
+}
+
+.icon {
+	position: absolute;
+	left: 1rem;
+	color: var(--hes-muted);
+	pointer-events: none;
+}
+
+.input {
+	flex: 1;
+	min-width: 0;
+	height: 44px;
+	padding: 0 0.5rem 0 2.6rem;
+	border: 0;
+	background: transparent;
+	font: inherit;
+	font-size: 1rem; /* iOS zoom'u engeller */
+	color: var(--hes-text);
+	outline: none;
+}
+
+.input::placeholder {
+	color: #7a8592;
+}
+
+.input::-webkit-search-cancel-button {
+	cursor: pointer;
+}
+
+.button {
+	flex: none;
+	height: 36px;
+	margin-right: 4px;
+	padding: 0 1.1rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--hes-blue);
+	color: #fff;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: background-color var(--dur-fast) ease;
+}
+
+.button:hover {
+	background: var(--hes-blue-600);
+}
+
+/* Hero varyantı: büyük, cam efektli */
+.hero {
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	background: rgba(255, 255, 255, 0.96);
+	box-shadow: var(--shadow-lg);
+}
+
+.hero .input {
+	height: 60px;
+	font-size: 1.05rem;
+	padding-left: 3rem;
+}
+
+.hero .icon {
+	left: 1.2rem;
+	font-size: 1.15rem;
+}
+
+.hero .button {
+	height: 48px;
+	margin-right: 6px;
+	padding: 0 1.6rem;
+	background: var(--hes-red);
+	font-size: 1.1rem;
+}
+
+.hero .button:hover {
+	background: var(--hes-red-600);
+}

@@ -1,0 +1,124 @@
+.hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	min-height: min(88svh, 820px);
+	padding-block: clamp(4rem, 10vw, 7rem);
+	color: #fff;
+	overflow: hidden;
+	background: var(--hes-ink);
+}
+
+/* Metin okunurluğu için çok katmanlı karartma (4.5:1 üzeri kontrast) */
+.scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background:
+		linear-gradient(90deg, rgba(11, 15, 20, 0.92) 0%, rgba(11, 15, 20, 0.72) 42%, rgba(11, 15, 20, 0.2) 75%, rgba(11, 15, 20, 0.35) 100%),
+		linear-gradient(0deg, rgba(11, 15, 20, 0.85) 0%, rgba(11, 15, 20, 0) 35%);
+}
+
+.content {
+	position: relative;
+	z-index: 2;
+	animation: hero-in 0.9s var(--ease-out) both;
+}
+
+@keyframes hero-in {
+	from {
+		transform: translateY(18px);
+	}
+	to {
+		transform: none;
+	}
+}
+
+.eyebrow {
+	color: var(--hes-blue-300);
+}
+
+.title {
+	margin: 0.9rem 0 0;
+	max-width: 13ch;
+	font-size: clamp(3rem, 8.5vw, 6.2rem);
+	line-height: 0.95;
+	text-transform: uppercase;
+	letter-spacing: 0.005em;
+}
+
+.titleAccent {
+	display: block;
+	background: linear-gradient(90deg, #ffffff 0%, #cfe6fa 60%, #6fb3e8 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.lead {
+	max-width: 52ch;
+	margin: 1.25rem 0 0;
+	font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+	color: #d6dde6;
+}
+
+.search {
+	max-width: 620px;
+	margin-top: 2rem;
+}
+
+.quick {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0.9rem 0 0;
+	font-size: 0.9rem;
+	color: var(--hes-on-dark-muted);
+}
+
+.quick > span {
+	margin-right: 0.2rem;
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 0.75rem;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	background: rgba(255, 255, 255, 0.06);
+	color: #fff;
+	font-weight: 500;
+	transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.chip:hover {
+	color: #fff;
+	background: rgba(255, 255, 255, 0.16);
+	border-color: rgba(255, 255, 255, 0.45);
+}
+
+.ctas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 2rem;
+}
+
+@media (max-width: 767px) {
+	.hero {
+		align-items: flex-end;
+		min-height: 86svh;
+		padding-bottom: 2.5rem;
+		padding-top: 6rem;
+	}
+	.scrim {
+		background: linear-gradient(0deg, rgba(11, 15, 20, 0.97) 0%, rgba(11, 15, 20, 0.88) 50%, rgba(11, 15, 20, 0.62) 78%, rgba(11, 15, 20, 0.5) 100%);
+	}
+	.quick {
+		display: none;
+	}
+}

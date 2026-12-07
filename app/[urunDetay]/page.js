@@ -1,13 +1,24 @@
-import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { FiChevronRight } from 'react-icons/fi';
 import ProductDetailImages from '@/components/productDetailImages';
 import ProductDetailInfo from '@/components/productDetailInfo';
-import { buildMetadata, buildProductJsonLd } from '@/lib/seo';
+import {
+	SITE_URL,
+	buildMetadata,
+	buildProductJsonLd,
+	buildBreadcrumbJsonLd,
+	buildProductTitle,
+	buildProductDescription,
+} from '@/lib/seo';
+import styles from './styles.module.css';
 
+// Ağ/sunucu hatası → hata sayfası (500, Google tekrar dener); ürün yoksa → gerçek 404 (soft-404 yerine).
 async function getProduct(urunDetay) {
-	const res = await fetch(
-		`https://server.hes-otomotiv.com/api/user/product/${urunDetay}`,
-		{ cache: 'no-store' }
-	);
+	const res = await fetch(`https://server.hes-otomotiv.com/api/user/product/${urunDetay}`, {
+		cache: 'no-store',
+	});
+	if (res.status >= 500) throw new Error(`Ürün API hatası: ${res.status}`);
 	return res.json();
 }
 
@@ -15,18 +26,18 @@ export async function generateMetadata({ params: { urunDetay } }) {
 	const data = await getProduct(urunDetay);
 	const product = data?.product;
 
-	if (!product) return { title: 'Ürün Bulunamadı' };
+	if (!product) return { title: 'Ürün Bulunamadı', robots: { index: false } };
 
 	return buildMetadata({
-		title: product.title,
-		description: `${product.title} - OEM No: ${product.oemNumber} - Marka: ${product.brand_id?.name ?? ''}. BMW ve MINI için orijinal yedek parça. Stok Kodu: ${product.stockCode}`,
+		title: buildProductTitle(product),
+		description: buildProductDescription(product),
 		keywords: [
-			product.title,
 			product.oemNumber,
+			product.title,
+			`${product.oemNumber} fiyat`,
 			product.brand_id?.name,
 			'BMW yedek parça',
 			'MINI yedek parça',
-			'orijinal yedek parça',
 			product.stockCode,
 		].filter(Boolean),
 		path: `/${urunDetay}`,
@@ -34,53 +45,50 @@ export async function generateMetadata({ params: { urunDetay } }) {
 	});
 }
 
-async function Page({ params: { urunDetay } }) {
+export default async function Page({ params: { urunDetay } }) {
 	const data = await getProduct(urunDetay);
 	const product = data?.product;
+	if (!product) notFound();
+
+	const crumbs = [
+		{ name: 'Ana Sayfa', href: '/' },
+		{ name: 'Ürünler', href: '/urunler' },
+		{ name: product.title, href: `/${urunDetay}` },
+	];
 
 	return (
-		<>
-			{product && (
-				<script
-					type="application/ld+json"
-					dangerouslySetInnerHTML={{
-						__html: JSON.stringify(buildProductJsonLd(product, urunDetay)),
-					}}
-				/>
-			)}
-			<main className="icerik">
-				<div className="container">
-					<div className="row">
-						<div className="col-xl-6">
-							<ProductDetailImages data={product} />
-						</div>
-						<div className="col-xl-6">
-							<ProductDetailInfo data={product} />
-						</div>
-					</div>
+		<main className={styles.page}>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify([
+						buildProductJsonLd(product, urunDetay),
+						buildBreadcrumbJsonLd(crumbs.map((c) => ({ name: c.name, url: `${SITE_URL}${c.href === '/' ? '' : c.href}` }))),
+					]),
+				}}
+			/>
+			<div className="shell">
+				<nav aria-label="Sayfa konumu">
+					<ol className={styles.crumbs}>
+						{crumbs.map((c, i) =>
+							i === crumbs.length - 1 ? (
+								<li key={c.href} aria-current="page" className={styles.current}>
+									{c.name}
+								</li>
+							) : (
+								<li key={c.href}>
+									<Link href={c.href}>{c.name}</Link>
+									<FiChevronRight aria-hidden="true" />
+								</li>
+							)
+						)}
+					</ol>
+				</nav>
+				<div className={styles.grid}>
+					<ProductDetailImages data={product} />
+					<ProductDetailInfo data={product} />
 				</div>
-				{product?.image_urls && (
-					<div className="container">
-						<div className="row">
-							{product.image_urls.map((image, index) => (
-								<div className="col-6 col-md-4 col-lg-3" key={index}>
-									<Image
-										src={image}
-										alt={`${product.title} - Görsel ${index + 1}`}
-										className="img-fluid imagesOpacity"
-										width={400}
-										height={400}
-										loading="lazy"
-										style={{ objectFit: 'contain', width: '100%', height: 'auto' }}
-									/>
-								</div>
-							))}
-						</div>
-					</div>
-				)}
-			</main>
-		</>
+			</div>
+		</main>
 	);
 }
-
-export default Page;
