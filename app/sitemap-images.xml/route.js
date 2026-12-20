@@ -24,7 +24,7 @@ export async function GET() {
 				.map(
 					(url) => `
     <image:image>
-      <image:loc>${url}</image:loc>
+      <image:loc>${escapeXml(encodeUrl(url))}</image:loc>
       <image:title>${escapeXml(p.title)}</image:title>
     </image:image>`
 				)
@@ -50,6 +50,17 @@ export async function GET() {
 			'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
 		},
 	});
+}
+
+// API'deki dosya adlarında boşluk, Türkçe karakter ve & bulunabiliyor; bunlar kodlanmadan XML geçersiz olur.
+// Zaten kodlanmış %XX dizileri korunur.
+function encodeUrl(url) {
+	if (!url) return '';
+	let out = '';
+	for (const ch of url) {
+		out += /[A-Za-z0-9\-._~:/?#[\]@!$&'()*+,;=%]/.test(ch) ? ch : encodeURIComponent(ch);
+	}
+	return out;
 }
 
 function escapeXml(str) {
