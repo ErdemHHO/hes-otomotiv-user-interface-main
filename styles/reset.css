@@ -1,3 +1,6 @@
+/* Katman sırası: reset < bootstrap < katmansız site stilleri. Dosyaların build'deki sırası değişse bile site stilleri her zaman kazanır. */
+@layer reset, bootstrap;
+@layer reset {
 *,
 *::before,
 *::after {
@@ -38,4 +41,5 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+}
 }
