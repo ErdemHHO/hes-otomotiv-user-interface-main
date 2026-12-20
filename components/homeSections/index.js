@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaWhatsapp } from 'react-icons/fa';
 import { FiArrowRight, FiArrowUpRight, FiAward, FiPackage, FiSearch, FiTruck, FiPhoneCall } from 'react-icons/fi';
-import HeroVideo from '@/components/heroVideo';
+import HeroImage from '@/components/heroImage';
 import WhatsAppLink from '@/components/WhatsAppLink';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { CONTACT, whatsappHref } from '@/lib/site';
@@ -92,12 +92,11 @@ export function SeriesGrid({ series = [] }) {
 export function VideoBand() {
 	return (
 		<section className={styles.band} aria-labelledby="band-baslik">
-			<HeroVideo
-				lazy
-				showToggle={false}
-				desktopSrc="/videos/hes-bmw-m3-servis.mp4"
-				poster="/images/hero/hes-bmw-m3-servis.webp"
-				label="BMW M3 tanıtım videosu"
+			<HeroImage
+				className={styles.bandMedia}
+				src="/images/hero/bmw-motor-bolumu.jpg"
+				alt="BMW TwinPower Turbo motor kapağı — orijinal ve OEM BMW motor yedek parçaları"
+				position="center 45%"
 			/>
 			<div className={styles.bandScrim} aria-hidden="true" />
 			<div className={`shell ${styles.bandContent}`}>

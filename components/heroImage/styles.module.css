@@ -1,0 +1,10 @@
+.wrap {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: var(--hes-ink);
+}
+
+.img {
+	object-fit: cover;
+}
