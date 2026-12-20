@@ -69,7 +69,7 @@ export function SeriesGrid({ series = [] }) {
 											alt={`BMW ${s.name} yedek parça`}
 											fill
 											sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-											loading={i < 5 ? 'eager' : 'lazy'}
+											loading="lazy"
 										/>
 									)}
 								</span>

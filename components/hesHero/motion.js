@@ -106,7 +106,7 @@ export function HeroStage({ src, alt }) {
 						fill
 						priority
 						quality={80}
-						sizes="(max-width: 767px) 160vw, 120vw"
+						sizes="(max-width: 767px) and (orientation: portrait) 82vh, (max-width: 767px) 100vw, 112vw"
 						className={styles.stageImg}
 					/>
 					<m.span aria-hidden="true" className={`${styles.glow} ${styles.glowL}`} initial={{ opacity: 0 }} animate={glowAnim} transition={reduce ? { duration: 0 } : FLASH} />

@@ -91,7 +91,7 @@ export default function RootLayout({ children }) {
 			<head>
 				<Script
 					src="https://www.googletagmanager.com/gtag/js?id=AW-17910373522"
-					strategy="afterInteractive"
+					strategy="lazyOnload"
 				/>
 				<Script id="google-ads" strategy="afterInteractive">
 					{`
