@@ -1,5 +1,5 @@
 import CatalogPage from '@/components/catalogPage';
-import { api, readPaging, pagedPath } from '@/lib/api';
+import { api, orNotFound, readPaging, pagedPath } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 
 function displayName(name) {
@@ -8,7 +8,7 @@ function displayName(name) {
 
 export async function generateMetadata({ params: { seri }, searchParams }) {
 	const { page } = readPaging(searchParams);
-	const seriData = await api.seri(seri).catch(() => null);
+	const seriData = await orNotFound(api.seri(seri));
 	const name = displayName(seriData?.seri?.name ?? seri);
 
 	return buildMetadata({
@@ -25,7 +25,7 @@ export default async function Page({ params: { seri }, searchParams }) {
 	const [data, carData, seriData] = await Promise.all([
 		api.productsOfSeries(seri, page, limit),
 		api.carsOfSeries(seri),
-		api.seri(seri),
+		orNotFound(api.seri(seri)),
 	]);
 	const name = displayName(seriData?.seri?.name ?? seri);
 

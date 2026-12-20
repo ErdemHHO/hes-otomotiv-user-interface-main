@@ -1,5 +1,5 @@
 import CatalogPage from '@/components/catalogPage';
-import { api, readPaging, pagedPath } from '@/lib/api';
+import { api, orNotFound, readPaging, pagedPath } from '@/lib/api';
 import { buildMetadata } from '@/lib/seo';
 
 function brandPrefix(seriName = '') {
@@ -8,7 +8,7 @@ function brandPrefix(seriName = '') {
 
 export async function generateMetadata({ params: { araba, seri }, searchParams }) {
 	const { page } = readPaging(searchParams);
-	const [carData, seriData] = await Promise.all([api.car(araba).catch(() => null), api.seri(seri).catch(() => null)]);
+	const [carData, seriData] = await Promise.all([orNotFound(api.car(araba)), orNotFound(api.seri(seri))]);
 	const carName = carData?.car?.name ?? araba;
 	const seriName = seriData?.seri?.name ?? seri;
 	const brand = brandPrefix(seriName);
@@ -27,8 +27,8 @@ export default async function Page({ params: { araba, seri }, searchParams }) {
 	const [data, categoryData, carData, seriData] = await Promise.all([
 		api.productsOfCar(araba, page, limit),
 		api.categories(),
-		api.car(araba),
-		api.seri(seri),
+		orNotFound(api.car(araba)),
+		orNotFound(api.seri(seri)),
 	]);
 	const carName = carData?.car?.name ?? araba;
 	const seriName = seriData?.seri?.name ?? seri;

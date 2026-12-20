@@ -19,7 +19,7 @@ import { buildMetadata, buildFaqJsonLd } from '@/lib/seo';
 export const metadata = buildMetadata({
 	title: 'HES OTOMOTİV | BMW ve MINI Yedek Parça – Ümraniye, İstanbul',
 	description:
-		"BMW ve MINI için orijinal, OEM ve ikinci el yedek parça. OEM numarasıyla arayın, stoktan aynı gün kargo. 2001'den beri İstanbul Ümraniye'de – HES OTOMOTİV.",
+		"BMW ve MINI için orijinal, OEM ve ikinci el yedek parça. OEM numarasıyla arayın, stoktan aynı gün kargo. 2001'den beri Ümraniye, İstanbul'da.",
 	keywords: [
 		'BMW yedek parça',
 		'MINI yedek parça',

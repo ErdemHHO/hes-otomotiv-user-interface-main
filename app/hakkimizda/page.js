@@ -6,9 +6,9 @@ import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-	title: "Hakkımızda – 2001'den Beri BMW ve MINI Yedek Parça Uzmanı",
+	title: "Hakkımızda – 2001'den Beri BMW ve MINI Uzmanı",
 	description:
-		"Eray Otomotiv olarak 2001'de kurulan, 2023'ten beri HES OTOMOTİV adıyla Ümraniye Gümrükçüler Sanayi Sitesi'nde BMW ve MINI yedek parça satan firmamızı tanıyın.",
+		"2001'de Eray Otomotiv olarak kurulduk, 2023'ten beri HES OTOMOTİV adıyla Ümraniye Gümrükçüler Sanayi Sitesi'nde BMW ve MINI yedek parça satıyoruz.",
 	keywords: ['HES Otomotiv hakkında', 'Eray Otomotiv', 'BMW yedek parça İstanbul', 'Ümraniye BMW parça', 'Gümrükçüler sanayi BMW'],
 	path: '/hakkimizda',
 });

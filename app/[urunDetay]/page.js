@@ -10,6 +10,7 @@ import {
 	buildBreadcrumbJsonLd,
 	buildProductTitle,
 	buildProductDescription,
+	buildProductMetaDescription,
 } from '@/lib/seo';
 import styles from './styles.module.css';
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params: { urunDetay } }) {
 
 	return buildMetadata({
 		title: buildProductTitle(product),
-		description: buildProductDescription(product),
+		description: buildProductMetaDescription(product),
 		keywords: [
 			product.oemNumber,
 			product.title,
