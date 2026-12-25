@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, canonicalImageUrl } from '@/lib/seo';
 
 async function getAllProducts() {
 	try {
@@ -24,7 +24,7 @@ export async function GET() {
 				.map(
 					(url) => `
     <image:image>
-      <image:loc>${escapeXml(encodeUrl(url))}</image:loc>
+      <image:loc>${escapeXml(encodeUrl(canonicalImageUrl(url)))}</image:loc>
       <image:title>${escapeXml(p.title)}</image:title>
     </image:image>`
 				)
