@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, m } from 'framer-motion';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { canonicalImageUrl } from '@/lib/seo';
 import styles from './styles.module.css';
 
 export default function ProductDetailImages({ data }) {
@@ -31,11 +32,12 @@ export default function ProductDetailImages({ data }) {
 						exit={{ opacity: 0 }}
 						transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
 					>
+						{/* unoptimized: Google, şema ve site haritasındakiyle aynı görsel adresini görsün */}
 						<Image
-							src={images[index]}
+							src={canonicalImageUrl(images[index])}
+							unoptimized
 							alt={`${data.title} – OEM ${data.oemNumber} – görsel ${index + 1}`}
 							fill
-							sizes="(max-width: 992px) 100vw, 50vw"
 							priority={index === 0}
 							className={styles.img}
 						/>

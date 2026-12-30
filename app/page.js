@@ -13,7 +13,7 @@ import {
 	FAQ,
 } from '@/components/homeSections';
 
-import { buildMetadata, buildFaqJsonLd } from '@/lib/seo';
+import { buildMetadata, buildFaqJsonLd, buildLogoJsonLd } from '@/lib/seo';
 
 // Ana sayfa marka araması ("hes otomotiv", "hes motor") için şablondaki marka tekrarını önlemek adına absolute title.
 export const metadata = buildMetadata({
@@ -64,7 +64,7 @@ export default async function Home() {
 		<main>
 			<script
 				type="application/ld+json"
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(FAQ)) }}
+				dangerouslySetInnerHTML={{ __html: JSON.stringify([buildLogoJsonLd(), buildFaqJsonLd(FAQ)]) }}
 			/>
 			<HesHero />
 			<TrustStrip />
